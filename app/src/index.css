@@ -1,0 +1,220 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ivory: #F5F0E8;
+  --color-ivory-dark: #E8E0D0;
+  --color-beige: #EDE8DD;
+  --color-cream: #FAF7F2;
+  --color-sand: #D4C9B8;
+  --color-sage: #8B9E7E;
+  --color-sage-light: #A8B89C;
+  --color-sage-dark: #6B7E5E;
+  --color-earth: #9C8B6E;
+  --color-earth-light: #B8A88C;
+  --color-charcoal: #2C2C2C;
+  --color-charcoal-light: #3A3A3A;
+  --color-warm-gray: #6B6560;
+  --color-warm-gray-light: #8A847E;
+  --color-gold: #C4A265;
+  --color-gold-light: #D4B87A;
+  --color-dark-bg: #1A1A18;
+  --color-dark-card: #242422;
+  --color-dark-surface: #2E2E2C;
+  --color-dark-text: #E8E0D0;
+  --color-dark-muted: #A09A90;
+
+  --font-serif: 'Playfair Display', 'Georgia', serif;
+  --font-sans: 'Inter', 'system-ui', sans-serif;
+  --font-display: 'Cormorant Garamond', 'Georgia', serif;
+}
+
+/* Base styles */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-cream);
+  color: var(--color-charcoal);
+  transition: background-color 0.5s ease, color 0.5s ease;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Dark mode */
+body.dark {
+  background-color: var(--color-dark-bg);
+  color: var(--color-dark-text);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-beige);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-sand);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-earth);
+}
+
+body.dark ::-webkit-scrollbar-track {
+  background: var(--color-dark-bg);
+}
+body.dark ::-webkit-scrollbar-thumb {
+  background: var(--color-dark-surface);
+}
+
+/* Typography */
+.font-serif {
+  font-family: var(--font-serif);
+}
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    max-height: 0;
+  }
+  to {
+    opacity: 1;
+    max-height: 2000px;
+  }
+}
+
+@keyframes pulse-soft {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.8s ease-out forwards;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.6s ease-out forwards;
+}
+
+.animate-slide-down {
+  animation: slideDown 0.4s ease-out forwards;
+}
+
+.animate-pulse-soft {
+  animation: pulse-soft 3s ease-in-out infinite;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* Intersection Observer animations */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Reading mode */
+.reading-text {
+  line-height: 1.9;
+  letter-spacing: 0.01em;
+}
+
+.font-size-small .reading-text { font-size: 0.95rem; }
+.font-size-medium .reading-text { font-size: 1.1rem; }
+.font-size-large .reading-text { font-size: 1.25rem; }
+
+/* Collapsible sections */
+.collapsible-content {
+  overflow: hidden;
+  max-height: 0;
+  transition: max-height 0.5s ease, opacity 0.3s ease;
+  opacity: 0;
+}
+.collapsible-content.open {
+  max-height: 5000px;
+  opacity: 1;
+}
+
+/* Progress bar */
+.progress-bar {
+  background: linear-gradient(90deg, var(--color-sage), var(--color-gold));
+  transition: width 0.5s ease;
+}
+
+/* Day card styles */
+.day-card {
+  transition: all 0.3s ease;
+}
+.day-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+}
+
+body.dark .day-card:hover {
+  box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+}
+
+/* Section divider */
+.section-divider {
+  width: 60px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--color-sage), var(--color-gold));
+  margin: 0 auto;
+}
+
+/* Sticky nav glass effect */
+.nav-glass {
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+/* Selection color */
+::selection {
+  background-color: var(--color-sage-light);
+  color: white;
+}
+
+body.dark ::selection {
+  background-color: var(--color-sage-dark);
+}
+
+/* Print styles */
+@media print {
+  .no-print { display: none !important; }
+  body { background: white !important; color: black !important; }
+}
